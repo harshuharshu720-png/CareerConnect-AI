@@ -1,0 +1,1056 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>CareerConnect AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: top bar with page links, a centred column for each page, and a two-to-three column feed on wide screens. */
+:root{
+  --bg:#f4f6ff; --surface:#ffffff; --surface-2:#f8f9ff; --fg:#121634; --muted:#5a6186; --line:#e1e5f4;
+  --accent:#2563eb; --violet:#7c3aed; --accent-soft:#e9f0ff; --violet-soft:#f1ebff;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea; --shadow:0 10px 28px -18px rgba(37,58,140,.35);
+  color-scheme:light; font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0e1f; --surface:#151a33; --surface-2:#1a2040; --fg:#eef0ff; --muted:#9ca3c9; --line:#262d52;
+    --accent:#60a5fa; --violet:#a78bfa; --accent-soft:#1a2a4d; --violet-soft:#241c44;
+    --ok:#86efac; --ok-soft:#14321f; --bad:#fca5a5; --bad-soft:#3a1a1e; --shadow:0 12px 34px -18px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0e1f; --surface:#151a33; --surface-2:#1a2040; --fg:#eef0ff; --muted:#9ca3c9; --line:#262d52;
+  --accent:#60a5fa; --violet:#a78bfa; --accent-soft:#1a2a4d; --violet-soft:#241c44;
+  --ok:#86efac; --ok-soft:#14321f; --bad:#fca5a5; --bad-soft:#3a1a1e; --shadow:0 12px 34px -18px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);margin:0;font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;text-wrap:balance;margin:0}
+h1{font-size:30px;letter-spacing:-.01em}
+h2{font-size:18px}
+h3{font-size:15px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);margin:0 -16px;padding:0 max(16px,env(safe-area-inset-left,0px));}
+.topbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:58px}
+.brand{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;text-decoration:none;color:var(--fg);flex:0 0 auto}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--violet));color:#fff;display:grid;place-items:center;font-size:14px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;flex:1 1 auto;min-width:0}
+.nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--fg);background:var(--surface-2)}
+.nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+.me-chip{display:flex;align-items:center;gap:8px;flex:0 0 auto;font-size:13px;color:var(--muted)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--violet));color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Space Grotesk",sans-serif;flex:0 0 auto}
+.avatar.lg{width:88px;height:88px;font-size:34px;border:4px solid var(--surface)}
+.avatar.sm{width:40px;height:40px;font-size:16px}
+
+/* Page shell */
+.wrap{max-width:1180px;margin:0 auto;padding-block:22px 48px}
+.page-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.page-head p{color:var(--muted);margin-top:4px}
+.feed-grid{display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:18px;align-items:start}
+@media (max-width:980px){.feed-grid{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:14px;min-width:0}
+.col{display:grid;gap:14px;min-width:0}
+
+.panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0;box-shadow:var(--shadow)}
+.card-flat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.empty{text-align:center;padding:28px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.empty strong{display:block;color:var(--fg);font-size:15px;margin-bottom:4px}
+
+/* Profile cards */
+.cover{height:110px;border-radius:12px 12px 0 0;margin:-18px -18px 0;background:linear-gradient(120deg,var(--accent),var(--violet) 70%,#c084fc)}
+.cover.tall{height:150px;border-radius:16px 16px 0 0;margin:-18px -18px 0}
+.id-row{display:flex;gap:12px;align-items:flex-end;margin-top:-34px;flex-wrap:wrap}
+.id-text{min-width:0;flex:1 1 200px;padding-bottom:4px}
+.id-text h2{font-size:20px}
+.id-text .headline{color:var(--fg);margin-top:2px}
+.id-meta{color:var(--muted);font-size:13px;margin-top:4px;overflow-wrap:anywhere}
+.progress{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--violet));border-radius:999px;width:var(--p,0%)}
+.checklist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px;font-size:13px}
+.checklist li{display:flex;gap:8px;align-items:center;color:var(--muted)}
+.checklist li.done{color:var(--fg)}
+.tick{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--line);color:var(--muted);flex:0 0 auto}
+.done .tick{background:var(--ok);color:#fff}
+
+/* Chips, pills, buttons */
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.skills span,.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;border-radius:999px;padding:3px 10px;background:var(--violet-soft);color:var(--violet);font-weight:600}
+.skills .x{border:0;background:transparent;color:inherit;padding:0 2px;font-size:14px;line-height:1}
+.pill{font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;display:inline-block;white-space:nowrap;background:var(--accent-soft);color:var(--accent)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.vio{background:var(--violet-soft);color:var(--violet)}
+.pill.mut{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:600;background:linear-gradient(135deg,var(--accent),var(--violet));color:#fff;transition:transform .15s ease,box-shadow .15s ease;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px var(--accent)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);box-shadow:none;transform:none;color:var(--accent)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn.danger{background:var(--bad);color:#fff}
+.mini{border:1px solid var(--line);background:var(--surface-2);border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600;text-decoration:none;color:var(--fg)}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.mini[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.mini:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+
+/* Forms */
+form{display:grid;gap:10px;min-width:0}
+.field{display:grid;gap:4px;min-width:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:460px){.row2{grid-template-columns:1fr}}
+label,.label{font-size:12px;font-weight:600;color:var(--muted)}
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=month],select,textarea{
+  width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:9px 11px;min-width:0}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.search{width:100%}
+.inline{display:flex;gap:8px;flex-wrap:wrap}
+.inline>*{flex:1 1 140px;min-width:0}
+.inline>.btn{flex:0 0 auto}
+.check{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+
+/* Feed */
+.composer textarea{min-height:64px}
+.post-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.post-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.post-stats{font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 6px}
+.post-actions{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.comment{background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:6px}
+.person{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.person:last-child{border-bottom:0}
+.person>div:nth-child(2){flex:1 1 auto;min-width:0}
+.person .name{font-weight:600;overflow-wrap:anywhere}
+.person .sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+
+/* Jobs */
+.job-top{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.job-top>div:nth-child(2){flex:1 1 auto;min-width:0}
+.logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--accent-soft),var(--violet-soft));color:var(--accent);display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;flex:0 0 auto}
+.match{font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:3px 9px;white-space:nowrap;flex:0 0 auto}
+.meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.joblist{display:grid;gap:12px}
+.detail-block{margin-top:12px}
+.detail-block h3{margin-bottom:4px}
+.detail-block p{white-space:pre-wrap;color:var(--fg)}
+
+/* Stepper */
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.step{border-top:4px solid var(--line);padding-top:6px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.step.on{border-color:var(--accent);color:var(--fg)}
+.step.now{border-color:var(--violet);color:var(--violet);font-weight:700}
+@media (max-width:560px){.stepper{grid-template-columns:repeat(5,minmax(0,1fr));font-size:10px}}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* Resume results */
+.score{display:flex;gap:16px;align-items:center}
+.score-num{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:conic-gradient(var(--accent) calc(var(--s)*1%),var(--line) 0);position:relative}
+.score-num::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
+.score-num b{position:relative;font-family:"Space Grotesk",sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar-row{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:13px}
+.bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,var(--accent),var(--violet))}
+.bar-row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+ul.plain{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.preview-box{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;overflow-wrap:anywhere}
+.file-drop{display:flex;gap:10px;align-items:center;border:1px dashed var(--muted);border-radius:12px;padding:12px;cursor:pointer;color:var(--muted);min-width:0}
+.file-drop:hover{border-color:var(--accent);color:var(--accent)}
+.file-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.file-drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Chat */
+.chat{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;align-items:stretch}
+@media (max-width:720px){.chat{grid-template-columns:minmax(0,1fr)}}
+.threads{display:grid;gap:4px;align-content:start}
+.thread{border:0;background:transparent;text-align:left;padding:10px;border-radius:10px;display:flex;gap:10px;align-items:center;min-width:0}
+.thread:hover{background:var(--surface-2)}
+.thread[aria-current="true"]{background:var(--accent-soft)}
+.thread .sub{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.thread-body{display:flex;flex-direction:column;min-height:300px}
+.msgs{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:340px;padding:4px}
+.bubble{max-width:78%;padding:9px 12px;border-radius:14px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.them{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.me{background:linear-gradient(135deg,var(--accent),var(--violet));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.send{display:flex;gap:8px;margin-top:10px}
+.send input{flex:1 1 auto}
+
+/* Notifications */
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.note:last-child{border-bottom:0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:6px;flex:0 0 auto}
+.dot.read{background:var(--line)}
+
+/* Interview & roadmap */
+.q{font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:700;text-wrap:balance;margin:6px 0 12px}
+.fb{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.road{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.road li{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.road li.done{border-color:var(--ok)}
+.road label{font-weight:500;color:var(--fg);flex:1 1 auto;font-size:14px;cursor:pointer}
+.road input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td select{width:auto;padding:6px 8px}
+
+/* Auth */
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:center;padding-block:24px}
+@media (max-width:820px){.auth{grid-template-columns:minmax(0,1fr)}}
+.auth-hero h1{font-size:40px;line-height:1.1;background:linear-gradient(120deg,var(--accent),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-hero p{color:var(--muted);margin-top:12px;max-width:52ch}
+.auth-hero ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.auth-hero li{display:flex;gap:10px;align-items:center}
+.auth-hero li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--violet);flex:0 0 auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:14px}
+.tabs button{border:0;background:transparent;border-radius:8px;padding:8px;font-weight:600;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:6px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;transition:transform .3s ease;max-width:calc(100% - 32px);z-index:9;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card,.panel{animation:rise .35s ease both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar-in">
+    <a class="brand" href="#feed"><span class="brand-mark">CA</span>CareerConnect</a>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <div class="me-chip"><span class="avatar sm" id="meAvatar">V</span><span id="meRole">Student</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY = "careerconnect-demo-v1";
+  var STATUSES = ["Applied","Under Review","Shortlisted","Interview Scheduled","Selected","Rejected"];
+  var STAGES = ["Applied","Under Review","Shortlisted","Interview Scheduled","Selected"];
+  var ROLES = ["Student","Fresher","Job Seeker","Professional","Recruiter"];
+  var JOB_TYPES = ["All","Internship","Full-time","Part-time","Remote"];
+  var NAV = [
+    ["feed","Home",["Student","Fresher","Job Seeker","Professional","Admin"]],
+    ["profile","Profile",["Student","Fresher","Job Seeker","Professional","Admin"]],
+    ["resume","Resume",["Student","Fresher","Job Seeker","Professional","Admin"]],
+    ["jobs","Jobs",["Student","Fresher","Job Seeker","Professional","Admin"]],
+    ["applications","Applications",["Student","Fresher","Job Seeker","Professional","Admin"]],
+    ["network","Network",["Student","Fresher","Job Seeker","Professional","Recruiter","Admin"]],
+    ["messages","Messages",["Student","Fresher","Job Seeker","Professional","Recruiter","Admin"]],
+    ["notifications","Alerts",["Student","Fresher","Job Seeker","Professional","Recruiter","Admin"]],
+    ["assistant","AI Assistant",["Student","Fresher","Job Seeker","Professional","Admin"]],
+    ["interview","Mock Interview",["Student","Fresher","Job Seeker","Professional","Admin"]],
+    ["roadmap","Roadmap",["Student","Fresher","Job Seeker","Professional","Admin"]],
+    ["recruiter","Recruiter",["Recruiter","Admin"]],
+    ["admin","Admin",["Admin"]],
+    ["account","Settings",["Student","Fresher","Job Seeker","Professional","Recruiter","Admin"]]
+  ];
+  var IQ = [
+    {q:"Tell me about yourself.", kw:["project","skills","learn","goal"], star:false},
+    {q:"Describe a challenge you solved.", kw:["challenge","solution","result","team"], star:true},
+    {q:"Why should we hire you?", kw:["skills","value","team","goal"], star:false}
+  ];
+  var ROADMAPS = {
+    "AI / ML Engineer":["Python fundamentals and NumPy","Statistics and probability","Scikit-learn for classical machine learning","Deep learning with PyTorch","Build and deploy two ML projects","Practise ML interview questions"],
+    "Web Developer":["HTML, CSS and responsive layouts","JavaScript and the DOM","React components and state","Backend with Flask or Node","Databases and REST APIs","Deploy a full project"],
+    "Data Analyst":["Excel formulas and pivot tables","SQL queries and joins","Python with Pandas","Dashboards in Power BI or Tableau","Statistics basics","A portfolio of three case studies"]
+  };
+  var SAMPLE_RESUME = "Your Name\nyour.email@example.com | +91 XXXXX XXXXX | Bengaluru\n\nSummary\nFirst-year B.Tech CSE (Artificial Intelligence) student interested in Python and machine learning.\n\nEducation\nB.Tech CSE (Artificial Intelligence), 2026 to 2030\n\nSkills\nPython, C, Data Structures, Machine Learning\n\nProjects\nSmart Blind Stick: built an ultrasonic obstacle detector with audio alerts.\nOnline Voting System: developed a secure voting application in C with file handling.\n\nCertifications\nPython for Data Science (IBM), Machine Learning Foundations (Stanford Online)";
+
+  function seed(){
+    return {
+      loggedIn:false, role:"Student", theme:"system", visibility:"Public", goal:"AI / ML Engineer",
+      prefs:{apps:true,messages:true,jobs:true,interviews:true},
+      me:{name:"V A Harshitha", headline:"B.Tech CSE (AI) student | Python, Machine Learning, C", location:"Bengaluru, Karnataka",
+        about:"First-year student at the Department of Computer Science and Engineering (Artificial Intelligence). I enjoy building small hardware and software projects and learning how machine learning can solve everyday problems.",
+        education:"B.Tech CSE (Artificial Intelligence), 2026 to 2030", github:"", portfolio:""},
+      skills:["Python","C","Data Structures","Machine Learning"],
+      projects:[
+        {id:"p1",name:"Smart Blind Stick",desc:"Ultrasonic obstacle detection with audio and haptic alerts to help visually impaired users walk safely.",stack:["Arduino","Ultrasonic sensors","C++"],link:""},
+        {id:"p2",name:"Online Voting System",desc:"Secure voting application in C with voter registration, candidate management and result tallying.",stack:["C","File handling"],link:""}
+      ],
+      certs:[
+        {id:"c1",name:"Python for Data Science",issuer:"IBM",issued:"2025-11"},
+        {id:"c2",name:"Machine Learning Foundations",issuer:"Stanford Online",issued:"2026-08"}
+      ],
+      experience:[],
+      jobs:[
+        {id:"j1",title:"Frontend Developer Intern",company:"Zenith Labs",location:"Bengaluru",type:"Internship",skills:["React","JavaScript","CSS"],eligibility:"Pursuing B.Tech or B.E. in CS or a related branch. Batch of 2027 or 2028.",desc:"Build responsive interface components, work with designers on layouts and write tests for the features you ship.",mine:false},
+        {id:"j2",title:"Machine Learning Engineer (Fresher)",company:"Nimbus AI",location:"Remote",type:"Full-time",skills:["Python","Machine Learning","SQL"],eligibility:"Graduates from 2026 or 2027 with a strong project in machine learning.",desc:"Train and evaluate models, prepare data pipelines and help move models into production.",mine:true},
+        {id:"j3",title:"Data Analyst",company:"Kartha Analytics",location:"Hyderabad",type:"Part-time",skills:["SQL","Excel","Power BI"],eligibility:"Comfortable with spreadsheets and basic SQL. Open to students in their final two years.",desc:"Clean datasets, build dashboards and present weekly findings to the operations team.",mine:false},
+        {id:"j4",title:"Python Developer",company:"Orbit Software",location:"Pune",type:"Full-time",skills:["Python","Flask","PostgreSQL"],eligibility:"Any engineering graduate with Python project experience.",desc:"Build REST services with Flask, design database tables and write automated tests.",mine:false},
+        {id:"j5",title:"AI Research Intern",company:"Vertex Robotics",location:"Remote",type:"Internship",skills:["Python","PyTorch","Computer Vision"],eligibility:"Students who have completed a computer vision or deep learning project.",desc:"Help the research team test vision models on robot datasets and document the results.",mine:false},
+        {id:"j6",title:"Backend Engineer",company:"Lattice Cloud",location:"Bengaluru",type:"Full-time",skills:["Java","Spring","AWS"],eligibility:"Two or more years of backend experience, or strong internship work.",desc:"Own services that handle billing events and maintain cloud deployments.",mine:false}
+      ],
+      apps:[
+        {id:"a1",jobId:"j2",status:"Under Review",date:"20 Nov"},
+        {id:"a2",jobId:"j5",status:"Shortlisted",date:"22 Nov"}
+      ],
+      saved:["j3"],
+      people:[
+        {id:"u1",name:"Ananya Rao",headline:"Frontend Developer at Zenith Labs",mutual:4,status:"none"},
+        {id:"u2",name:"Karthik Iyer",headline:"Data Scientist, former Kartha Analytics",mutual:2,status:"none"},
+        {id:"u3",name:"Meera Nair",headline:"Recruiter at Nimbus AI",mutual:7,status:"none"},
+        {id:"u4",name:"Rohan Das",headline:"ML Engineer and mentor for students",mutual:3,status:"none"}
+      ],
+      invites:[{id:"u5",name:"Sneha Kulkarni",headline:"CSE third year, web development"}],
+      connections:[],
+      follows:[],
+      posts:[
+        {id:"po1",author:"Ananya Rao",headline:"Frontend Developer at Zenith Labs",text:"Just finished the AWS Cloud Practitioner exam. I am sharing my study notes this weekend.",likes:12,liked:false,shares:1,comments:[{by:"Karthik Iyer",text:"Congrats! Which resource did you use?"}],time:"3h",open:false},
+        {id:"po2",author:"Meera Nair",headline:"Recruiter at Nimbus AI",text:"We are hiring freshers for machine learning roles. Check the Jobs tab for the details.",likes:31,liked:false,shares:4,comments:[],time:"1d",open:false}
+      ],
+      threads:[
+        {id:"t1",name:"Meera Nair",msgs:[{from:"them",text:"Hi, I saw your Smart Blind Stick project. Are you free for a short call this week?"},{from:"me",text:"Yes, I am free on Thursday evening."}]},
+        {id:"t2",name:"Ananya Rao",msgs:[{from:"them",text:"Your resume draft looks good. Try adding a GitHub link."}]}
+      ],
+      activeThread:"t1",
+      notes:[
+        {id:"n1",text:"Meera Nair viewed your profile",read:false},
+        {id:"n2",text:"Your application to Nimbus AI is under review",read:false},
+        {id:"n3",text:"New job match: Backend Engineer at Lattice Cloud",read:true}
+      ],
+      chat:[{from:"bot",text:"Hi, I am your career assistant. Ask me about jobs, your resume, interviews, cover letters or what to learn next."}],
+      resumeText:SAMPLE_RESUME,
+      analysis:null,
+      jobQ:"", jobType:"All",
+      openJob:null,
+      editing:false,
+      company:{name:"Nimbus AI", industry:"Artificial Intelligence", about:"We build machine learning tools for healthcare and logistics teams."},
+      candidates:[
+        {id:"k1",name:"Ananya Rao",jobId:"j2",skills:["Python","Machine Learning","SQL"],years:1,status:"Applied",resume:"ananya-resume.pdf"},
+        {id:"k2",name:"Karthik Iyer",jobId:"j2",skills:["Python","SQL"],years:2,status:"Under Review",resume:"karthik-resume.pdf"},
+        {id:"k3",name:"Sneha Kulkarni",jobId:"j2",skills:["Python","Pandas"],years:0,status:"Applied",resume:"sneha-resume.pdf"}
+      ],
+      recOpen:"j2", candQ:"", candExp:"0",
+      users:[
+        {id:"x1",name:"V A Harshitha",role:"Student",status:"Active"},
+        {id:"x2",name:"Ananya Rao",role:"Fresher",status:"Active"},
+        {id:"x3",name:"Meera Nair",role:"Recruiter",status:"Active"},
+        {id:"x4",name:"Spam Account",role:"Job Seeker",status:"Active"}
+      ],
+      reports:[{id:"r1",target:"Post by Spam Account",reason:"Spam links",status:"Open"}],
+      road:{},
+      iqSet:0, iqIdx:0, iqFb:null
+    };
+  }
+
+  var S = null, authTab = "in", showForgot = false, focusAfter = null, resetArmed = false;
+  var $ = function(s){ return document.querySelector(s); };
+  function h(v){ return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function uid(){ return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function today(){ var d = new Date(); return d.getDate() + " " + d.toLocaleString("en",{month:"short"}); }
+  function load(){
+    try { var r = localStorage.getItem(KEY); S = r ? JSON.parse(r) : seed(); }
+    catch(e){ S = seed(); }
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+  function toast(msg){
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+  function applyTheme(){
+    var r = document.documentElement;
+    if (S.theme === "system") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", S.theme);
+  }
+  function chips(arr){ return '<div class="skills">' + (arr || []).map(function(s){ return "<span>" + h(s) + "</span>"; }).join("") + "</div>"; }
+  function initial(s){ return h((s || "?").trim().charAt(0).toUpperCase()); }
+  function findJob(id){ return S.jobs.filter(function(j){ return j.id === id; })[0]; }
+  function findPost(id){ return S.posts.filter(function(p){ return p.id === id; })[0]; }
+  function findPerson(id){ return S.people.filter(function(p){ return p.id === id; })[0]; }
+  function findCand(id){ return S.candidates.filter(function(c){ return c.id === id; })[0]; }
+  function findThread(id){ return S.threads.filter(function(t){ return t.id === id; })[0]; }
+  function matchPct(j){
+    var have = S.skills.map(function(s){ return s.toLowerCase(); });
+    var hits = j.skills.filter(function(s){ return have.indexOf(s.toLowerCase()) > -1; }).length;
+    return Math.round(100 * hits / Math.max(1, j.skills.length));
+  }
+  function strengthItems(){
+    return [
+      ["Headline", !!S.me.headline],
+      ["About section", (S.me.about || "").length >= 40],
+      ["Education", !!S.me.education],
+      ["Three or more skills", S.skills.length >= 3],
+      ["At least one project", S.projects.length > 0],
+      ["At least one certification", S.certs.length > 0],
+      ["GitHub link", !!S.me.github],
+      ["Portfolio link", !!S.me.portfolio]
+    ];
+  }
+  function strengthPct(){
+    var items = strengthItems(), done = items.filter(function(i){ return i[1]; }).length;
+    return Math.round(100 * done / items.length);
+  }
+  function pillFor(status){
+    var c = status === "Rejected" ? "bad" : status === "Selected" ? "ok" : (status === "Shortlisted" || status === "Interview Scheduled") ? "vio" : "";
+    return '<span class="pill ' + c + '">' + h(status) + "</span>";
+  }
+  function avatarFor(name, cls){ return '<span class="avatar ' + (cls || "") + '">' + initial(name) + "</span>"; }
+
+  /* ---------- Views ---------- */
+  function viewLogin(){
+    var up = authTab === "up";
+    var roleOpts = ROLES.map(function(r){ return "<option>" + r + "</option>"; }).join("");
+    return '<div class="auth">' +
+      '<div class="auth-hero"><h1>Your Skills. Your Opportunities. Your Future.</h1>' +
+      '<p>A career network for students, freshers, job seekers, professionals and recruiters. Build your profile, upload your resume, apply for jobs and track every application.</p>' +
+      '<ul><li>Resume analyser with an ATS score and missing-skill check</li><li>Smart job matching and a mock interview coach</li><li>Projects, certifications and a profile strength score</li><li>Separate dashboards for job seekers and recruiters</li></ul></div>' +
+      '<div class="panel">' +
+        '<div class="tabs" role="group" aria-label="Account"><button type="button" data-act="auth-tab" data-tab="in" aria-pressed="' + (!up) + '">Sign in</button><button type="button" data-act="auth-tab" data-tab="up" aria-pressed="' + up + '">Create account</button></div>' +
+        (showForgot ?
+          '<form data-form="forgot"><h2>Reset password</h2><p class="muted small">Enter your email and we will send a reset link.</p><div class="field"><label for="fg-email">Email</label><input id="fg-email" name="email" type="email" required></div><div class="actions"><button class="btn" type="submit">Send reset link</button><button class="btn ghost" type="button" data-act="forgot-toggle">Back to sign in</button></div></form>'
+        :
+          '<form data-form="auth" novalidate>' +
+            (up ? '<div class="field"><label for="au-name">Full name</label><input id="au-name" name="name" type="text" maxlength="60" autocomplete="name"></div>' +
+                  '<div class="field"><label for="au-role">I am a</label><select id="au-role" name="role">' + roleOpts + '</select></div>' : '') +
+            '<div class="field"><label for="au-email">Email</label><input id="au-email" name="email" type="email" autocomplete="email"></div>' +
+            '<div class="field"><label for="au-pass">Password</label><input id="au-pass" name="password" type="password" autocomplete="current-password"></div>' +
+            '<button class="btn" type="submit">' + (up ? "Create account" : "Sign in") + '</button>' +
+            '<div class="divider">or</div>' +
+            '<button class="btn ghost" type="button" data-act="google">Continue with Google</button>' +
+            '<button class="btn ghost small" type="button" data-act="forgot-toggle" style="border:0">Forgot password?</button>' +
+          '</form>') +
+      '</div></div>';
+  }
+
+  function profileCard(){
+    var pct = strengthPct();
+    return '<div class="panel"><div class="cover"></div><div class="id-row">' + avatarFor(S.me.name, "lg") +
+      '<div class="id-text"><h2>' + h(S.me.name) + '</h2><div class="headline">' + h(S.me.headline) + '</div><div class="id-meta">' + h(S.me.location) + '</div></div></div>' +
+      '<div class="small muted" style="margin-top:12px">Profile strength ' + pct + '%</div><div class="progress"><i style="--p:' + pct + '%"></i></div>' +
+      '<a class="small" href="#profile">Improve your profile</a></div>';
+  }
+
+  function postCard(p){
+    var comments = p.comments.map(function(c){ return '<div class="comment"><b>' + h(c.by) + ':</b> ' + h(c.text) + '</div>'; }).join("");
+    return '<article class="card"><div class="post-head">' + avatarFor(p.author, "sm") + '<div style="min-width:0"><div style="font-weight:600">' + h(p.author) + '</div><div class="meta">' + h(p.headline || "") + ' · ' + h(p.time) + '</div></div></div>' +
+      '<p class="post-text">' + h(p.text) + '</p>' +
+      '<div class="post-stats"><span>' + p.likes + ' likes</span><span>' + p.comments.length + ' comments</span><span>' + p.shares + ' shares</span></div>' +
+      '<div class="post-actions"><button class="mini" data-act="like" data-id="' + p.id + '" aria-pressed="' + p.liked + '">' + (p.liked ? "Liked" : "Like") + '</button>' +
+      '<button class="mini" data-act="cmt" data-id="' + p.id + '">Comment</button>' +
+      '<button class="mini" data-act="share" data-id="' + p.id + '">Share</button></div>' +
+      (p.open ? '<div style="margin-top:8px">' + comments + '<form data-form="comment" data-id="' + p.id + '" style="margin-top:8px"><div class="inline"><input type="text" name="text" maxlength="200" placeholder="Write a comment" aria-label="Write a comment"><button class="btn sm" type="submit">Reply</button></div></form></div>' : "") +
+      '</article>';
+  }
+
+  function viewFeed(){
+    var people = S.people.filter(function(p){ return p.status !== "connected"; }).slice(0, 3).map(function(p){
+      var btn = p.status === "sent" ? '<span class="pill mut">Pending</span>' : '<button class="mini" data-act="connect" data-id="' + p.id + '">Connect</button>';
+      return '<div class="person">' + avatarFor(p.name, "sm") + '<div><div class="name">' + h(p.name) + '</div><div class="sub">' + h(p.headline) + '</div></div>' + btn + '</div>';
+    }).join("");
+    var recs = S.jobs.slice().sort(function(a,b){ return matchPct(b) - matchPct(a); }).slice(0, 2).map(function(j){
+      return '<div class="person"><div class="logo">' + initial(j.company) + '</div><div><a class="name" href="#jobs" data-act="open-job" data-id="' + j.id + '" style="text-decoration:none;color:var(--fg)">' + h(j.title) + '</a><div class="sub">' + h(j.company) + ' · ' + matchPct(j) + '% match</div></div></div>';
+    }).join("");
+    return '<div class="feed-grid">' +
+      '<aside class="side stack">' + profileCard() + '</aside>' +
+      '<section class="col">' +
+        '<div class="panel composer"><form data-form="post"><label for="postText" class="label">Share an achievement, certificate or project</label><textarea id="postText" name="text" maxlength="500" placeholder="I just completed..." aria-label="Post text"></textarea><div class="actions" style="justify-content:flex-end"><button class="btn" type="submit">Post</button></div></form></div>' +
+        S.posts.map(postCard).join("") +
+      '</section>' +
+      '<aside class="side stack">' +
+        '<div class="card"><div class="section-title"><h3>People you may know</h3><a class="small" href="#network">See all</a></div>' + (people || '<p class="muted small">No suggestions right now.</p>') + '</div>' +
+        '<div class="card"><div class="section-title"><h3>Jobs for you</h3><a class="small" href="#jobs">See all</a></div>' + recs + '</div>' +
+      '</aside></div>';
+  }
+
+  function viewProfile(){
+    var edit = S.editing;
+    var head = '<div class="panel"><div class="cover tall"></div><div class="id-row">' + avatarFor(S.me.name, "lg") +
+      '<div class="id-text"><h2>' + h(S.me.name) + '</h2><div class="headline">' + h(S.me.headline) + '</div><div class="id-meta">' + h(S.me.location) + '</div>' +
+      '<div class="id-meta">' + (S.me.github ? 'GitHub: ' + h(S.me.github) + ' ' : '') + (S.me.portfolio ? 'Portfolio: ' + h(S.me.portfolio) : '') + '</div></div>' +
+      '<div class="actions">' + (edit ? '' : '<button class="btn sm" data-act="edit">Edit profile</button>') + '</div></div>';
+    var editForm = edit ?
+      '<form data-form="profile" style="margin-top:14px">' +
+        '<div class="row2"><div class="field"><label for="pf-name">Full name</label><input id="pf-name" name="name" type="text" maxlength="60" value="' + h(S.me.name) + '"></div>' +
+        '<div class="field"><label for="pf-loc">Location</label><input id="pf-loc" name="location" type="text" maxlength="60" value="' + h(S.me.location) + '"></div></div>' +
+        '<div class="field"><label for="pf-head">Headline</label><input id="pf-head" name="headline" type="text" maxlength="120" value="' + h(S.me.headline) + '"></div>' +
+        '<div class="field"><label for="pf-about">About</label><textarea id="pf-about" name="about" maxlength="800">' + h(S.me.about) + '</textarea></div>' +
+        '<div class="field"><label for="pf-edu">Education</label><input id="pf-edu" name="education" type="text" maxlength="120" value="' + h(S.me.education) + '"></div>' +
+        '<div class="row2"><div class="field"><label for="pf-gh">GitHub link</label><input id="pf-gh" name="github" type="url" placeholder="https://github.com/" value="' + h(S.me.github) + '"></div>' +
+        '<div class="field"><label for="pf-pf">Portfolio link</label><input id="pf-pf" name="portfolio" type="url" placeholder="https://" value="' + h(S.me.portfolio) + '"></div></div>' +
+        '<div class="actions"><button class="btn" type="submit">Save profile</button><button class="btn ghost" type="button" data-act="cancel-edit">Cancel</button></div>' +
+      '</form>' : '';
+    var about = '<div class="panel"><div class="section-title"><h2>About</h2></div><p style="white-space:pre-wrap">' + h(S.me.about) + '</p></div>';
+    var strength = '<div class="panel"><div class="section-title"><h2>Profile strength</h2><span class="pill">' + strengthPct() + '%</span></div>' +
+      '<div class="progress"><i style="--p:' + strengthPct() + '%"></i></div><ul class="checklist">' +
+      strengthItems().map(function(i){ return '<li class="' + (i[1] ? "done" : "") + '"><span class="tick">' + (i[1] ? "✓" : "") + '</span>' + h(i[0]) + '</li>'; }).join("") +
+      '</ul></div>';
+    var skills = '<div class="panel"><div class="section-title"><h2>Skills</h2></div><div class="skills">' +
+      S.skills.map(function(s, i){ return '<span>' + h(s) + ' <button class="x" data-act="skill-del" data-i="' + i + '" aria-label="Remove ' + h(s) + '">×</button></span>'; }).join("") +
+      '</div><form data-form="skill" style="margin-top:10px"><div class="inline"><input type="text" name="skill" maxlength="30" placeholder="Add a skill, e.g. Pandas" aria-label="Add a skill"><button class="btn sm" type="submit">Add skill</button></div></form></div>';
+    var edu = '<div class="panel"><div class="section-title"><h2>Education</h2></div><p>' + h(S.me.education || "Add your education in Edit profile.") + '</p></div>';
+    var projects = '<div class="panel"><div class="section-title"><h2>Projects</h2><span class="small muted">' + S.projects.length + ' added</span></div>' +
+      '<div class="two">' + (S.projects.map(function(p){
+        return '<article class="card-flat"><h3>' + h(p.name) + '</h3><p class="small muted" style="margin:6px 0">' + h(p.desc) + '</p>' + chips(p.stack) +
+          '<div class="action-row">' + (p.link ? '<a class="mini" href="' + h(p.link) + '" target="_blank" rel="noopener">View project</a>' : '') +
+          '<button class="mini" data-act="proj-del" data-id="' + p.id + '">Remove</button></div></article>';
+      }).join("") || '<p class="muted">No projects yet. Add one below.</p>') + '</div>' +
+      '<form data-form="project" style="margin-top:14px"><div class="row2"><div class="field"><label for="pj-name">Project name</label><input id="pj-name" name="name" type="text" maxlength="60"></div><div class="field"><label for="pj-stack">Tech stack (comma separated)</label><input id="pj-stack" name="stack" type="text" maxlength="120"></div></div>' +
+      '<div class="field"><label for="pj-desc">Description</label><textarea id="pj-desc" name="desc" maxlength="300"></textarea></div>' +
+      '<div class="field"><label for="pj-link">Link (optional)</label><input id="pj-link" name="link" type="url" placeholder="https://github.com/..."></div>' +
+      '<div class="actions"><button class="btn sm" type="submit">Add project</button></div></form></div>';
+    var certs = '<div class="panel"><div class="section-title"><h2>Certifications</h2><span class="small muted">' + S.certs.length + ' added</span></div>' +
+      (S.certs.map(function(c){
+        return '<div class="person"><div class="logo">' + initial(c.issuer) + '</div><div><div class="name">' + h(c.name) + '</div><div class="sub">' + h(c.issuer) + ' · ' + h(c.issued) + '</div></div><button class="mini" data-act="cert-del" data-id="' + c.id + '">Remove</button></div>';
+      }).join("") || '<p class="muted">No certifications yet.</p>') +
+      '<form data-form="cert" style="margin-top:12px"><div class="row2"><div class="field"><label for="ce-name">Certification name</label><input id="ce-name" name="name" type="text" maxlength="90"></div><div class="field"><label for="ce-issuer">Issued by</label><input id="ce-issuer" name="issuer" type="text" maxlength="60"></div></div>' +
+      '<div class="inline"><div class="field" style="flex:1 1 180px"><label for="ce-month">Issue month</label><input id="ce-month" name="issued" type="month"></div><button class="btn sm" type="submit" style="align-self:end">Add certification</button></div></form></div>';
+    return '<div class="page-head"><div><h1>My profile</h1><p>Recruiters see this page first. Keep it current.</p></div></div>' +
+      '<div class="stack">' + head + editForm + '<div class="two"><div class="stack">' + about + edu + experienceBlock() + '</div><div class="stack">' + strength + skills + '</div></div>' + projects + certs + '</div>';
+  }
+  function experienceBlock(){
+    return '<div class="panel"><div class="section-title"><h2>Experience</h2></div>' + (S.experience.length ? S.experience.map(function(e){ return '<div class="person"><div><div class="name">' + h(e.title) + '</div><div class="sub">' + h(e.company) + '</div></div></div>'; }).join("") : '<p class="muted">Internships and part-time work will appear here.</p>') + '</div>';
+  }
+
+  function analyse(text, job){
+    var low = text.toLowerCase();
+    var secs = [["Education",/education/],["Experience",/experience|internship/],["Skills",/skills/],["Projects",/project/],["Certifications",/certif/]];
+    var secHits = secs.filter(function(s){ return s[1].test(low); });
+    var secScore = Math.round(40 * secHits.length / secs.length);
+    var contact = /@/.test(text) && /\+?\d[\d\s-]{8,}/.test(text);
+    var verbs = ["built","developed","designed","implemented","created","improved","analysed","led","optimised"].filter(function(v){ return low.indexOf(v) > -1; }).length;
+    var verbScore = verbs >= 3 ? 20 : verbs >= 1 ? 10 : 0;
+    var found = job.skills.filter(function(s){ return low.indexOf(s.toLowerCase()) > -1; });
+    var missing = job.skills.filter(function(s){ return found.indexOf(s) < 0; });
+    var kwScore = Math.round(30 * found.length / Math.max(1, job.skills.length));
+    var score = Math.min(100, secScore + (contact ? 10 : 0) + verbScore + kwScore);
+    var words = text.trim().split(/\s+/).filter(Boolean).length;
+    var digits = (text.match(/\d+/g) || []).length;
+    var sugg = [];
+    if (missing.length) sugg.push("Show evidence for these skills from the job: " + missing.join(", ") + ". Add them only if you have used them.");
+    if (verbs < 3) sugg.push("Start project bullet points with action verbs such as built, developed or designed.");
+    if (!contact) sugg.push("Add an email address and phone number at the top.");
+    if (digits < 2) sugg.push("Add numbers where you can, such as users, accuracy or time saved.");
+    if (words < 150) sugg.push("Expand each project to two or three sentences that explain what you did.");
+    if (!secHits.some(function(s){ return s[0] === "Experience"; })) sugg.push("Add an internship, volunteer role or a project section with dates.");
+    if (!sugg.length) sugg.push("Looks strong. Tailor the summary to each job before you apply.");
+    var summary = S.me.headline + ". Hands-on work in " + S.skills.slice(0,4).join(", ") + ".";
+    if (S.projects.length) summary += " Built " + S.projects.map(function(p){ return p.name; }).join(" and ") + ".";
+    return {score:score, secHits:secHits.map(function(s){ return s[0]; }), secMissing:secs.filter(function(s){ return !s[1].test(low); }).map(function(s){ return s[0]; }),
+      contact:contact, verbs:verbs, found:found, missing:missing, sugg:sugg, summary:summary, job:job.title, words:words,
+      improved:"Summary\n" + summary + "\n\n" + text + (missing.length ? "\n\nSkills to consider adding, only if you have used them:\n" + missing.join(", ") : "")};
+  }
+
+  function viewResume(){
+    var opts = S.jobs.map(function(j){ return '<option value="' + j.id + '">' + h(j.title) + ' (' + h(j.company) + ')</option>'; }).join("");
+    var a = S.analysis;
+    var res = '<div class="panel"><div class="empty"><strong>Run the analyser</strong>Paste your resume text and pick a job. Results appear here.</div></div>';
+    if (a) {
+      res = '<div class="panel"><div class="section-title"><h2>ATS score</h2><span class="small muted">For ' + h(a.job) + '</span></div>' +
+        '<div class="score"><div class="score-num" style="--s:' + a.score + '"><b>' + a.score + '</b></div><div><div style="font-weight:600">' + (a.score >= 75 ? "Strong match" : a.score >= 50 ? "Needs work" : "Weak match") + '</div><div class="small muted">Scored on sections, contact details, action verbs and job keywords.</div></div></div>' +
+        '<div class="bars">' +
+          '<div class="bar-row"><span>Sections</span><div class="bar"><i style="--p:' + Math.round(100 * a.secHits.length / 5) + '%"></i></div><span class="v">' + a.secHits.length + '/5</span></div>' +
+          '<div class="bar-row"><span>Action verbs</span><div class="bar"><i style="--p:' + Math.round(100 * Math.min(a.verbs,3) / 3) + '%"></i></div><span class="v">' + a.verbs + '</span></div>' +
+          '<div class="bar-row"><span>Job keywords</span><div class="bar"><i style="--p:' + Math.round(100 * a.found.length / Math.max(1, a.found.length + a.missing.length)) + '%"></i></div><span class="v">' + a.found.length + '/' + (a.found.length + a.missing.length) + '</span></div>' +
+        '</div>' +
+        '<div class="detail-block"><h3>Missing skills</h3>' + (a.missing.length ? chips(a.missing) : '<p class="muted small">None. Every job skill appears in your resume.</p>') + '</div>' +
+        '<div class="detail-block"><h3>Suggestions</h3><ul class="plain">' + a.sugg.map(function(s){ return "<li>" + h(s) + "</li>"; }).join("") + '</ul></div>' +
+        '<div class="detail-block"><h3>Professional summary</h3><div class="preview-box">' + h(a.summary) + '</div></div>' +
+        '<div class="detail-block"><h3>Improved resume</h3><div class="preview-box" id="improved">' + h(a.improved) + '</div>' +
+          '<div class="action-row"><button class="btn sm" data-act="copy" data-target="improved">Copy improved resume</button><span class="small muted">Downloads as a file will work once the backend stores your resume.</span></div></div></div>';
+    }
+    return '<div class="page-head"><div><h1>Resume</h1><p>Upload a PDF or DOCX, or paste the text, then check your ATS score for a job.</p></div></div>' +
+      '<div class="two"><div class="panel"><form data-form="resume">' +
+        '<label class="file-drop"><span id="fileName">Upload a PDF or DOCX (up to 5 MB)</span><input type="file" name="file" accept=".pdf,.docx" id="resumeFile"></label>' +
+        '<p class="small muted">File text extraction needs the backend. For this preview, paste the resume text below.</p>' +
+        '<div class="field"><label for="resumeText">Resume text</label><textarea id="resumeText" name="resume" style="min-height:260px">' + h(S.resumeText) + '</textarea></div>' +
+        '<div class="field"><label for="resumeJob">Analyse against this job</label><select id="resumeJob" name="job">' + opts + '</select></div>' +
+        '<div class="actions"><button class="btn" type="submit">Analyse resume</button></div>' +
+      '</form></div><div class="stack">' + res + '</div></div>';
+  }
+
+  function viewJobs(){
+    var types = JOB_TYPES.map(function(t){ return '<option' + (t === S.jobType ? " selected" : "") + '>' + t + '</option>'; }).join("");
+    if (S.openJob && findJob(S.openJob)) {
+      var j = findJob(S.openJob);
+      var applied = S.apps.some(function(a){ return a.jobId === j.id; });
+      var saved = S.saved.indexOf(j.id) > -1;
+      return '<div class="page-head"><div><a class="small" href="#jobs" data-act="close-job">← All jobs</a></div></div>' +
+        '<div class="panel"><div class="job-top"><div class="logo">' + initial(j.company) + '</div><div><h1 style="font-size:24px">' + h(j.title) + '</h1><div class="meta">' + h(j.company) + ' · ' + h(j.location) + ' · ' + h(j.type) + '</div></div><span class="match">' + matchPct(j) + '% match</span></div>' +
+        '<div class="detail-block"><h3>About the role</h3><p>' + h(j.desc) + '</p></div>' +
+        '<div class="detail-block"><h3>Eligibility</h3><p>' + h(j.eligibility) + '</p></div>' +
+        '<div class="detail-block"><h3>Skills</h3>' + chips(j.skills) + '</div>' +
+        '<div class="action-row">' + (applied ? '<span class="pill ok">You applied</span>' : '<button class="btn" data-act="apply">Apply with my resume</button>') +
+        '<button class="btn ghost" data-act="save-job" data-id="' + j.id + '" aria-pressed="' + saved + '">' + (saved ? "Saved" : "Save job") + '</button></div></div>';
+    }
+    return '<div class="page-head"><div><h1>Find jobs</h1><p>Search by title, company, location or skill. Filter by type.</p></div></div>' +
+      '<div class="panel" style="margin-bottom:14px"><div class="inline"><input class="search" id="jobq" type="search" placeholder="Search title, company, location or skill" aria-label="Search jobs" value="' + h(S.jobQ) + '"><select id="jobtype" aria-label="Job type" style="flex:0 0 180px">' + types + '</select></div></div>' +
+      '<div class="joblist" id="joblist"></div>';
+  }
+  function jobCard(j){
+    var saved = S.saved.indexOf(j.id) > -1, applied = S.apps.some(function(a){ return a.jobId === j.id; });
+    return '<article class="card"><div class="job-top"><div class="logo">' + initial(j.company) + '</div><div><h3>' + h(j.title) + '</h3><div class="meta">' + h(j.company) + ' · ' + h(j.location) + ' · ' + h(j.type) + '</div></div><span class="match">' + matchPct(j) + '% match</span></div>' +
+      chips(j.skills) +
+      '<div class="action-row"><button class="mini" data-act="open-job" data-id="' + j.id + '">View details</button><button class="mini" data-act="save-job" data-id="' + j.id + '" aria-pressed="' + saved + '">' + (saved ? "Saved" : "Save") + '</button>' + (applied ? '<span class="pill ok">Applied</span>' : '') + '</div></article>';
+  }
+  function renderJobs(){
+    var el = document.getElementById("joblist"); if (!el) return;
+    var q = S.jobQ.toLowerCase(), type = S.jobType;
+    var list = S.jobs.filter(function(j){
+      var hay = (j.title + " " + j.company + " " + j.location + " " + j.skills.join(" ")).toLowerCase();
+      var typeOk = type === "All" || j.type === type || (type === "Remote" && /remote/i.test(j.location));
+      return typeOk && (!q || hay.indexOf(q) > -1);
+    });
+    el.innerHTML = list.length ? list.map(jobCard).join("") : '<div class="empty"><strong>No jobs match</strong>Try another skill, or set the type to All.</div>';
+  }
+
+  function viewApplications(){
+    var counts = {}; STATUSES.forEach(function(s){ counts[s] = 0; });
+    S.apps.forEach(function(a){ counts[a.status] = (counts[a.status] || 0) + 1; });
+    var total = S.apps.length;
+    var progressed = S.apps.filter(function(a){ return ["Shortlisted","Interview Scheduled","Selected"].indexOf(a.status) > -1; }).length;
+    var rate = total ? Math.round(100 * progressed / total) : 0;
+    var list = S.apps.length ? S.apps.map(function(a){
+      var j = findJob(a.jobId); if (!j) return "";
+      var idx = STAGES.indexOf(a.status);
+      var steps = STAGES.map(function(s, i){ return '<div class="step ' + (i < idx ? "on" : "") + (i === idx ? " now" : "") + '">' + h(s) + '</div>'; }).join("");
+      return '<article class="card"><div class="job-top"><div class="logo">' + initial(j.company) + '</div><div><h3>' + h(j.title) + '</h3><div class="meta">' + h(j.company) + ' · Applied ' + h(a.date) + '</div></div>' + pillFor(a.status) + '</div>' +
+        (idx >= 0 ? '<div class="stepper">' + steps + '</div>' : '<p class="small" style="color:var(--bad);margin-top:8px">This application was not selected.</p>') +
+        '<div class="action-row"><button class="mini" data-act="withdraw" data-id="' + a.id + '">Withdraw</button></div></article>';
+    }).join("") : '<div class="empty"><strong>No applications yet</strong>Open Find jobs and apply with your resume.</div>';
+    var saved = S.saved.map(findJob).filter(Boolean).map(function(j){
+      return '<div class="person"><div class="logo">' + initial(j.company) + '</div><div><div class="name">' + h(j.title) + '</div><div class="sub">' + h(j.company) + '</div></div><a class="mini" href="#jobs" data-act="open-job" data-id="' + j.id + '">Open</a></div>';
+    }).join("") || '<p class="muted small">Jobs you save appear here.</p>';
+    return '<div class="page-head"><div><h1>My applications</h1><p>Track each application from applied to selected.</p></div></div>' +
+      '<div class="stats" style="margin-bottom:14px"><div class="stat"><b>' + total + '</b><span>Applied</span></div><div class="stat"><b>' + counts["Under Review"] + '</b><span>Under review</span></div><div class="stat"><b>' + (counts["Shortlisted"] + counts["Interview Scheduled"]) + '</b><span>Shortlisted or interviewing</span></div><div class="stat"><b>' + rate + '%</b><span>Progressed past review</span></div></div>' +
+      '<div class="two"><div class="stack">' + list + '</div><div class="stack"><div class="card"><h3 style="margin-bottom:8px">Saved jobs</h3>' + saved + '</div></div></div>';
+  }
+
+  function viewNetwork(){
+    var invites = S.invites.map(function(p){
+      return '<div class="person">' + avatarFor(p.name, "sm") + '<div><div class="name">' + h(p.name) + '</div><div class="sub">' + h(p.headline) + '</div></div><div class="actions"><button class="mini" data-act="accept" data-id="' + p.id + '">Accept</button><button class="mini" data-act="ignore" data-id="' + p.id + '">Ignore</button></div></div>';
+    }).join("") || '<p class="muted small">No pending invitations.</p>';
+    var people = S.people.map(function(p){
+      var connect = p.status === "connected" ? '<span class="pill ok">Connected</span>' : p.status === "sent" ? '<span class="pill mut">Pending</span>' : '<button class="mini" data-act="connect" data-id="' + p.id + '">Connect</button>';
+      var follow = S.follows.indexOf(p.id) > -1;
+      return '<div class="person">' + avatarFor(p.name, "sm") + '<div><div class="name">' + h(p.name) + '</div><div class="sub">' + h(p.headline) + ' · ' + p.mutual + ' mutual</div></div><div class="actions">' + connect + '<button class="mini" data-act="follow" data-id="' + p.id + '" aria-pressed="' + follow + '">' + (follow ? "Following" : "Follow") + '</button></div></div>';
+    }).join("");
+    return '<div class="page-head"><div><h1>My network</h1><p>Connect with peers, mentors and recruiters.</p></div></div>' +
+      '<div class="stats" style="margin-bottom:14px"><div class="stat"><b>' + S.connections.length + '</b><span>Connections</span></div><div class="stat"><b>' + (24 + S.follows.length) + '</b><span>Followers</span></div><div class="stat"><b>' + S.invites.length + '</b><span>Invitations</span></div><div class="stat"><b>' + S.follows.length + '</b><span>Following</span></div></div>' +
+      '<div class="two"><div class="card"><div class="section-title"><h3>Invitations</h3></div>' + invites + '</div><div class="card"><div class="section-title"><h3>People you may know</h3></div>' + people + '</div></div>';
+  }
+
+  function viewMessages(){
+    var threads = S.threads.map(function(t){
+      var last = t.msgs[t.msgs.length - 1];
+      return '<button class="thread" data-act="thread" data-id="' + t.id + '" aria-current="' + (t.id === S.activeThread) + '">' + avatarFor(t.name, "sm") + '<div style="min-width:0"><div style="font-weight:600">' + h(t.name) + '</div><div class="sub">' + h(last ? last.text : "") + '</div></div></button>';
+    }).join("");
+    var t = findThread(S.activeThread) || S.threads[0];
+    var msgs = t ? t.msgs.map(function(m){ return '<div class="bubble ' + (m.from === "me" ? "me" : "them") + '">' + h(m.text) + '</div>'; }).join("") : "";
+    return '<div class="page-head"><div><h1>Messages</h1><p>Direct messages with your connections.</p></div></div>' +
+      '<div class="chat"><div class="panel threads" style="padding:10px">' + threads + '</div>' +
+      '<div class="panel thread-body"><div class="section-title"><h3>' + h(t ? t.name : "No conversation") + '</h3></div><div class="msgs" id="msgs">' + msgs + '</div>' +
+      (t ? '<form data-form="send" class="send"><label for="msgbox" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden">Message</label><input id="msgbox" name="msg" type="text" maxlength="500" placeholder="Write a message" autocomplete="off"><button class="btn sm" type="submit">Send</button></form>' : '') +
+      '</div></div>';
+  }
+
+  function viewNotifications(){
+    var unread = S.notes.filter(function(n){ return !n.read; }).length;
+    var list = S.notes.map(function(n){
+      return '<div class="note"><span class="dot ' + (n.read ? "read" : "") + '"></span><div style="flex:1 1 auto;min-width:0">' + h(n.text) + '</div></div>';
+    }).join("") || '<p class="muted">You are all caught up.</p>';
+    var prefs = [["apps","Application updates"],["messages","Messages"],["jobs","Job recommendations"],["interviews","Interview reminders"]].map(function(p){
+      return '<label class="check"><input type="checkbox" data-change="pref" data-key="' + p[0] + '"' + (S.prefs[p[0]] ? " checked" : "") + '> ' + p[1] + '</label>';
+    }).join("");
+    return '<div class="page-head"><div><h1>Notifications</h1><p>' + unread + ' unread</p></div><button class="btn ghost sm" data-act="read-all">Mark all as read</button></div>' +
+      '<div class="two"><div class="card">' + list + '</div><div class="card"><h3 style="margin-bottom:8px">Notify me about</h3><div class="stack">' + prefs + '</div></div></div>';
+  }
+
+  function reply(q){
+    q = q.toLowerCase();
+    var top = S.jobs.slice().sort(function(a,b){ return matchPct(b) - matchPct(a); })[0];
+    if (/job|hire|apply|opening/.test(q)) return "Based on your skills (" + S.skills.slice(0,4).join(", ") + "), the best match right now is " + top.title + " at " + top.company + " (" + matchPct(top) + "% skill match). Open Find jobs to read the details and apply.";
+    if (/resume|cv/.test(q)) return "Run the Resume analyser to get an ATS score. Start bullet points with action verbs such as built or developed, add numbers such as accuracy or users, and put your email and phone number at the top.";
+    if (/interview/.test(q)) return "Use Mock Interview to practise. For behaviour questions, use the STAR method: describe the Situation, the Task, the Action you took and the Result.";
+    if (/cover/.test(q)) return "Dear Hiring Manager,\n\nI am " + S.me.headline + ". My projects include " + S.projects.map(function(p){ return p.name; }).join(" and ") + ", and I would welcome the chance to contribute to your team.\n\nRegards,\n" + S.me.name;
+    if (/roadmap|learn|skill/.test(q)) return "Open Roadmap, choose a goal and tick off steps as you go. For your current goal, start with: " + ROADMAPS[S.goal][0] + ".";
+    return "I can help with jobs, resume tips, interview practice, cover letters and learning paths. Try one of the suggestions below.";
+  }
+  function viewAssistant(){
+    var log = S.chat.map(function(m){ return '<div class="bubble ' + (m.from === "me" ? "me" : "them") + '">' + h(m.text) + '</div>'; }).join("");
+    var quick = ["Find jobs for me","Improve my resume","Prepare for interviews","Write a cover letter","What should I learn next?"].map(function(q){
+      return '<button class="mini" data-act="quick" data-q="' + h(q) + '">' + h(q) + '</button>';
+    }).join("");
+    return '<div class="page-head"><div><h1>AI career assistant</h1><p>Ask about jobs, resumes, interviews and learning paths.</p></div></div>' +
+      '<div class="panel"><div class="msgs" id="chatlog" style="max-height:380px;min-height:260px">' + log + '</div>' +
+      '<div class="action-row">' + quick + '</div>' +
+      '<form data-form="ask" class="send" style="margin-top:12px"><label for="askbox" style="position:absolute;width:1px;height:1px;overflow:hidden">Ask the assistant</label><input id="askbox" name="q" type="text" maxlength="300" placeholder="Ask a career question" autocomplete="off"><button class="btn sm" type="submit">Ask</button></form>' +
+      '<p class="small muted" style="margin-top:10px">Demo assistant: answers come from built-in rules. Connect an AI API key on the backend for full, personalised answers.</p></div>';
+  }
+
+  function viewInterview(){
+    var item = IQ[S.iqIdx];
+    var opts = IQ.map(function(x, i){ return '<option value="' + i + '"' + (i === S.iqSet ? " selected" : "") + '>' + h(x.q) + '</option>'; }).join("");
+    var fb = S.iqFb ? '<div class="fb"><div class="section-title"><h3>Feedback</h3><span class="pill">' + S.iqFb.score + '/100</span></div><ul class="plain">' + S.iqFb.tips.map(function(t){ return "<li>" + h(t) + "</li>"; }).join("") + '</ul></div>' : "";
+    return '<div class="page-head"><div><h1>Mock interview</h1><p>Answer out loud first, then type your answer and get feedback.</p></div></div>' +
+      '<div class="two"><div class="panel"><label for="iqset" class="label">Question set</label><select id="iqset" data-change="iqset" style="margin:6px 0 14px">' + opts + '</select>' +
+      '<p class="small muted">Question ' + (S.iqIdx + 1) + ' of ' + IQ.length + '</p><div class="q">' + h(item.q) + '</div>' +
+      '<form data-form="iq"><div class="field"><label for="iqAnswer">Your answer</label><textarea id="iqAnswer" name="answer" style="min-height:150px"></textarea></div><div class="actions"><button class="btn" type="submit">Get feedback</button><button class="btn ghost" type="button" data-act="iq-next">Next question</button></div></form></div>' +
+      '<div class="panel"><h3>How feedback is scored</h3><p class="small muted" style="margin-top:6px">Length, use of the key ideas for this question, and the STAR structure for behaviour questions. This preview uses rules; a backend can add AI feedback on content.</p>' + (fb || '<div class="empty" style="margin-top:14px"><strong>No feedback yet</strong>Your answer feedback will appear here.</div>') + '</div></div>';
+  }
+
+  function viewRoadmap(){
+    var goals = Object.keys(ROADMAPS).map(function(g){ return '<option' + (g === S.goal ? " selected" : "") + '>' + h(g) + '</option>'; }).join("");
+    var steps = ROADMAPS[S.goal];
+    var done = S.road[S.goal] || [];
+    var count = steps.filter(function(_, i){ return done[i]; }).length;
+    var pct = Math.round(100 * count / steps.length);
+    var list = steps.map(function(s, i){
+      var on = !!done[i];
+      return '<li class="' + (on ? "done" : "") + '"><input type="checkbox" id="rd' + i + '" data-act="road-toggle" data-i="' + i + '"' + (on ? " checked" : "") + '><label for="rd' + i + '">' + h(s) + '</label></li>';
+    }).join("");
+    return '<div class="page-head"><div><h1>Career roadmap</h1><p>Pick a goal. Tick steps as you complete them.</p></div></div>' +
+      '<div class="two"><div class="panel"><label for="goal" class="label">Career goal</label><select id="goal" data-change="goal" style="margin:6px 0 14px">' + goals + '</select>' +
+      '<div class="small muted">Progress ' + pct + '%</div><div class="progress"><i style="--p:' + pct + '%"></i></div></div>' +
+      '<div class="panel"><ol class="road" style="padding:0">' + list + '</ol></div></div>';
+  }
+
+  function candFiltered(){
+    var min = +S.candExp, q = S.candQ.toLowerCase();
+    return S.candidates.filter(function(c){
+      if (S.recOpen && c.jobId !== S.recOpen) return false;
+      if (c.years < min) return false;
+      if (q && c.skills.join(" ").toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function renderCands(){
+    var el = document.getElementById("candlist"); if (!el) return;
+    var list = candFiltered();
+    el.innerHTML = list.length ? list.map(function(c){
+      var opts = STATUSES.map(function(s){ return '<option' + (s === c.status ? " selected" : "") + '>' + s + '</option>'; }).join("");
+      return '<div class="card-flat" style="margin-bottom:10px"><div class="job-top">' + avatarFor(c.name, "sm") + '<div><div class="name" style="font-weight:600">' + h(c.name) + '</div><div class="meta">' + (c.years ? c.years + "+ year" + (c.years > 1 ? "s" : "") : "Fresher") + ' · Resume: ' + h(c.resume) + '</div></div>' + pillFor(c.status) + '</div>' +
+        chips(c.skills) +
+        '<div class="action-row"><label class="small muted" for="cs' + c.id + '">Status</label><select id="cs' + c.id + '" data-change="cand-status" data-id="' + c.id + '" style="width:auto">' + opts + '</select>' +
+        '<button class="mini" data-act="cand-interview" data-id="' + c.id + '">Schedule interview</button></div></div>';
+    }).join("") : '<div class="empty"><strong>No candidates match</strong>Try a lower experience filter or another skill.</div>';
+  }
+  function viewRecruiter(){
+    var mine = S.jobs.filter(function(j){ return j.mine; });
+    var jobRows = mine.map(function(j){
+      var count = S.candidates.filter(function(c){ return c.jobId === j.id; }).length;
+      return '<div class="person"><div class="logo">' + initial(j.company) + '</div><div><div class="name">' + h(j.title) + '</div><div class="sub">' + h(j.location) + ' · ' + h(j.type) + ' · ' + count + ' applicants</div></div><button class="mini" data-act="rec-open" data-id="' + j.id + '" aria-pressed="' + (S.recOpen === j.id) + '">Applicants</button></div>';
+    }).join("") || '<p class="muted small">You have not posted any jobs yet.</p>';
+    var types = JOB_TYPES.slice(1).map(function(t){ return "<option>" + t + "</option>"; }).join("");
+    var open = findJob(S.recOpen);
+    return '<div class="page-head"><div><h1>Recruiter dashboard</h1><p>Manage your company, post openings and move candidates through hiring.</p></div></div>' +
+      '<div class="stats" style="margin-bottom:14px"><div class="stat"><b>' + mine.length + '</b><span>Open jobs</span></div><div class="stat"><b>' + S.candidates.length + '</b><span>Applicants</span></div><div class="stat"><b>' + S.candidates.filter(function(c){ return c.status === "Shortlisted"; }).length + '</b><span>Shortlisted</span></div><div class="stat"><b>' + S.candidates.filter(function(c){ return c.status === "Interview Scheduled"; }).length + '</b><span>Interviews</span></div></div>' +
+      '<div class="two"><div class="stack">' +
+        '<div class="panel"><h2 style="margin-bottom:10px">Company profile</h2><form data-form="company"><div class="field"><label for="co-name">Company name</label><input id="co-name" name="name" type="text" maxlength="60" value="' + h(S.company.name) + '"></div><div class="field"><label for="co-ind">Industry</label><input id="co-ind" name="industry" type="text" maxlength="60" value="' + h(S.company.industry) + '"></div><div class="field"><label for="co-about">About</label><textarea id="co-about" name="about" maxlength="400">' + h(S.company.about) + '</textarea></div><div class="actions"><button class="btn sm" type="submit">Save company</button></div></form></div>' +
+        '<div class="panel"><h2 style="margin-bottom:10px">Post a job</h2><form data-form="job"><div class="field"><label for="jb-title">Job title</label><input id="jb-title" name="title" type="text" maxlength="80"></div><div class="row2"><div class="field"><label for="jb-loc">Location</label><input id="jb-loc" name="location" type="text" maxlength="60"></div><div class="field"><label for="jb-type">Type</label><select id="jb-type" name="type">' + types + '</select></div></div><div class="field"><label for="jb-skills">Skills (comma separated)</label><input id="jb-skills" name="skills" type="text" maxlength="160"></div><div class="field"><label for="jb-elig">Eligibility</label><input id="jb-elig" name="eligibility" type="text" maxlength="160"></div><div class="field"><label for="jb-desc">Description</label><textarea id="jb-desc" name="desc" maxlength="500"></textarea></div><div class="actions"><button class="btn sm" type="submit">Post job</button></div></form></div>' +
+        '<div class="panel"><h2 style="margin-bottom:10px">Your jobs</h2>' + jobRows + '</div>' +
+      '</div><div class="panel"><div class="section-title"><h2>' + (open ? "Applicants for " + h(open.title) : "Applicants") + '</h2></div>' +
+        (open ? '<div class="inline" style="margin-bottom:12px"><input class="search" id="candq" type="search" placeholder="Filter by skill, e.g. Python" aria-label="Filter by skill" value="' + h(S.candQ) + '"><select id="candexp" aria-label="Minimum experience" style="flex:0 0 170px"><option value="0"' + (S.candExp === "0" ? " selected" : "") + '>Any experience</option><option value="1"' + (S.candExp === "1" ? " selected" : "") + '>1+ year</option><option value="2"' + (S.candExp === "2" ? " selected" : "") + '>2+ years</option></select></div>' : '') +
+        (open ? '<div id="candlist"></div>' : '<div class="empty"><strong>Select a job</strong>Choose Applicants next to one of your jobs.</div>') +
+      '</div></div>';
+  }
+
+  function viewAdmin(){
+    var openReports = S.reports.filter(function(r){ return r.status === "Open"; }).length;
+    var users = S.users.map(function(u){
+      var roleOpts = ROLES.map(function(r){ return '<option' + (r === u.role ? " selected" : "") + '>' + r + '</option>'; }).join("");
+      return '<tr><td>' + h(u.name) + '</td><td><select data-change="user-role" data-id="' + u.id + '" aria-label="Role for ' + h(u.name) + '">' + roleOpts + '</select></td><td>' + (u.status === "Active" ? '<span class="pill ok">Active</span>' : '<span class="pill bad">Suspended</span>') + '</td><td><button class="mini" data-act="user-suspend" data-id="' + u.id + '">' + (u.status === "Active" ? "Suspend" : "Reactivate") + '</button></td></tr>';
+    }).join("");
+    var reports = S.reports.map(function(r){
+      return '<div class="person"><div><div class="name">' + h(r.target) + '</div><div class="sub">' + h(r.reason) + '</div></div>' + (r.status === "Open" ? '<button class="mini" data-act="report-resolve" data-id="' + r.id + '">Resolve</button>' : '<span class="pill ok">Resolved</span>') + '</div>';
+    }).join("") || '<p class="muted small">No reports.</p>';
+    return '<div class="page-head"><div><h1>Admin dashboard</h1><p>Manage users, job listings, reports and platform health.</p></div></div>' +
+      '<div class="stats" style="margin-bottom:14px"><div class="stat"><b>' + S.users.length + '</b><span>Users</span></div><div class="stat"><b>' + S.jobs.length + '</b><span>Job listings</span></div><div class="stat"><b>' + (S.apps.length + S.candidates.length) + '</b><span>Applications</span></div><div class="stat"><b>' + openReports + '</b><span>Open reports</span></div></div>' +
+      '<div class="two"><div class="panel"><h2 style="margin-bottom:10px">Users</h2><div class="table-wrap"><table><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody>' + users + '</tbody></table></div></div>' +
+      '<div class="panel"><h2 style="margin-bottom:10px">Reported content</h2>' + reports + '</div></div>';
+  }
+
+  function viewAccount(){
+    var themeOpts = ["system","light","dark"].map(function(t){ return '<option value="' + t + '"' + (S.theme === t ? " selected" : "") + '>' + (t === "system" ? "Match device" : t[0].toUpperCase() + t.slice(1)) + '</option>'; }).join("");
+    var roleOpts = ROLES.concat(["Admin"]).map(function(r){ return '<option' + (S.role === r ? " selected" : "") + '>' + r + '</option>'; }).join("");
+    var visOpts = ["Public","Connections only","Private"].map(function(v){ return '<option' + (S.visibility === v ? " selected" : "") + '>' + v + '</option>'; }).join("");
+    return '<div class="page-head"><div><h1>Settings</h1><p>Account, privacy, notifications and appearance.</p></div></div>' +
+      '<div class="two"><div class="stack">' +
+        '<div class="panel"><h2 style="margin-bottom:10px">Account</h2><div class="field"><label for="st-role">Role</label><select id="st-role" data-change="role">' + roleOpts + '</select></div><p class="small muted" style="margin-top:8px">Recruiter and Admin roles unlock their dashboards in the navigation.</p></div>' +
+        '<div class="panel"><h2 style="margin-bottom:10px">Privacy</h2><div class="field"><label for="st-vis">Profile visibility</label><select id="st-vis" data-change="vis">' + visOpts + '</select></div></div>' +
+        '<div class="panel"><h2 style="margin-bottom:10px">Appearance</h2><div class="field"><label for="st-theme">Theme</label><select id="st-theme" data-change="theme">' + themeOpts + '</select></div></div>' +
+      '</div><div class="stack">' +
+        '<div class="panel"><h2 style="margin-bottom:10px">Session</h2><p class="small muted">Signed in as ' + h(S.me.name) + '.</p><div class="actions" style="margin-top:10px"><button class="btn ghost" data-act="signout">Sign out</button><button class="btn danger" data-act="reset-demo">' + (resetArmed ? "Confirm reset" : "Reset demo data") + '</button></div><p class="small muted" style="margin-top:8px">Reset restores the sample data. Your edits are removed.</p></div>' +
+      '</div></div>';
+  }
+
+  var VIEWS = {feed:viewFeed, profile:viewProfile, resume:viewResume, jobs:viewJobs, applications:viewApplications, network:viewNetwork, messages:viewMessages, notifications:viewNotifications, assistant:viewAssistant, interview:viewInterview, roadmap:viewRoadmap, recruiter:viewRecruiter, admin:viewAdmin, account:viewAccount};
+
+  function renderNav(p){
+    var items = NAV.filter(function(n){ return n[2].indexOf(S.role) > -1; }).map(function(n){
+      return '<a href="#' + n[0] + '"' + (n[0] === p ? ' aria-current="page"' : '') + '>' + n[1] + '</a>';
+    }).join("");
+    var unread = S.notes.filter(function(n){ return !n.read; }).length;
+    $("#nav").innerHTML = items;
+    $("#meRole").textContent = S.role + (unread ? " · " + unread + " new" : "");
+    $("#meAvatar").textContent = (S.me.name || "?").charAt(0).toUpperCase();
+  }
+
+  function afterRender(){
+    var jq = document.getElementById("jobq");
+    if (jq) { jq.oninput = function(){ S.jobQ = this.value; renderJobs(); }; }
+    var jt = document.getElementById("jobtype");
+    if (jt) { jt.onchange = function(){ S.jobType = this.value; renderJobs(); }; }
+    var cq = document.getElementById("candq");
+    if (cq) { cq.oninput = function(){ S.candQ = this.value; renderCands(); }; }
+    var ce = document.getElementById("candexp");
+    if (ce) { ce.onchange = function(){ S.candExp = this.value; renderCands(); }; }
+    renderJobs(); renderCands();
+    var chat = document.getElementById("chatlog"); if (chat) chat.scrollTop = chat.scrollHeight;
+    var msgs = document.getElementById("msgs"); if (msgs) msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function render(){
+    applyTheme();
+    var main = $("#main");
+    if (!S.loggedIn) {
+      $("#topbar").hidden = true;
+      main.innerHTML = viewLogin();
+      return;
+    }
+    $("#topbar").hidden = false;
+    var p = (location.hash || "").replace("#", "") || "feed";
+    if (p === "login") p = "feed";
+    if (!VIEWS[p]) p = "feed";
+    renderNav(p);
+    main.innerHTML = VIEWS[p]();
+    afterRender();
+    if (focusAfter) { var f = document.getElementById(focusAfter); if (f) f.focus(); focusAfter = null; }
+  }
+
+  /* ---------- Events ---------- */
+  function onClick(e){
+    var t = e.target.closest("[data-act]"); if (!t) return;
+    var a = t.dataset.act, id = t.dataset.id;
+    var p;
+    switch (a) {
+      case "auth-tab": authTab = t.dataset.tab; showForgot = false; break;
+      case "forgot-toggle": showForgot = !showForgot; break;
+      case "google": S.loggedIn = true; toast("Google sign-in needs Google credentials on the backend. Signed in as a demo user."); location.hash = "feed"; break;
+      case "signout": S.loggedIn = false; break;
+      case "like": p = findPost(id); if (p) { p.liked = !p.liked; p.likes += p.liked ? 1 : -1; } break;
+      case "cmt": p = findPost(id); if (p) p.open = !p.open; break;
+      case "share": p = findPost(id); if (p) {
+          p.shares++;
+          var text = p.author + ": " + p.text;
+          try { navigator.clipboard.writeText(text).then(function(){ toast("Post copied to share"); }, function(){ toast("Post shared on your feed (copy not available here)"); }); }
+          catch(err){ toast("Post shared on your feed"); }
+        } break;
+      case "connect": p = findPerson(id); if (p) { p.status = "sent"; S.notes.unshift({id:uid(),text:"Invitation sent to " + p.name,read:true}); toast("Invitation sent"); } break;
+      case "accept": var inv = S.invites.filter(function(x){ return x.id === id; })[0];
+        if (inv) { S.invites = S.invites.filter(function(x){ return x.id !== id; }); S.connections.push({id:inv.id,name:inv.name}); S.notes.unshift({id:uid(),text:inv.name + " accepted your invitation",read:false}); toast("Connected with " + inv.name); }
+        break;
+      case "ignore": S.invites = S.invites.filter(function(x){ return x.id !== id; }); break;
+      case "follow": var fi = S.follows.indexOf(id); if (fi > -1) S.follows.splice(fi, 1); else S.follows.push(id); break;
+      case "open-job": S.openJob = id; break;
+      case "close-job": S.openJob = null; break;
+      case "save-job": var si = S.saved.indexOf(id); if (si > -1) S.saved.splice(si, 1); else { S.saved.push(id); toast("Job saved"); } break;
+      case "apply":
+        var job = findJob(S.openJob);
+        if (!job) break;
+        if (!S.resumeText || !S.resumeText.trim()) { toast("Add your resume on the Resume page first."); break; }
+        if (S.apps.some(function(x){ return x.jobId === job.id; })) break;
+        S.apps.unshift({id:uid(),jobId:job.id,status:"Applied",date:today()});
+        S.notes.unshift({id:uid(),text:"You applied to " + job.title + " at " + job.company,read:false});
+        toast("Application sent with your resume");
+        break;
+      case "withdraw": S.apps = S.apps.filter(function(x){ return x.id !== id; }); toast("Application withdrawn"); break;
+      case "skill-del": S.skills.splice(+t.dataset.i, 1); break;
+      case "edit": S.editing = true; break;
+      case "cancel-edit": S.editing = false; break;
+      case "proj-del": S.projects = S.projects.filter(function(x){ return x.id !== id; }); break;
+      case "cert-del": S.certs = S.certs.filter(function(x){ return x.id !== id; }); break;
+      case "read-all": S.notes.forEach(function(n){ n.read = true; }); break;
+      case "thread": S.activeThread = id; break;
+      case "quick": var q = t.dataset.q; S.chat.push({from:"me",text:q}); S.chat.push({from:"bot",text:reply(q)}); break;
+      case "iq-next": S.iqIdx = (S.iqIdx + 1) % IQ.length; S.iqFb = null; break;
+      case "road-toggle":
+        var arr = S.road[S.goal] || []; var idx = +t.dataset.i; arr[idx] = !arr[idx]; S.road[S.goal] = arr;
+        break;
+      case "rec-open": S.recOpen = id; S.candQ = ""; break;
+      case "cand-interview": p = findCand(id); if (p) { p.status = "Interview Scheduled"; S.notes.unshift({id:uid(),text:"Interview scheduled with " + p.name,read:true}); toast("Interview scheduled and candidate notified (demo)"); } break;
+      case "report-resolve": var r = S.reports.filter(function(x){ return x.id === id; })[0]; if (r) r.status = "Resolved"; break;
+      case "user-suspend": var u = S.users.filter(function(x){ return x.id === id; })[0]; if (u) u.status = u.status === "Active" ? "Suspended" : "Active"; break;
+      case "reset-demo":
+        if (!resetArmed) { resetArmed = true; toast("Click Confirm reset to restore the sample data."); break; }
+        resetArmed = false; S = seed(); S.loggedIn = true; toast("Demo data restored"); break;
+      case "copy":
+        var el = document.getElementById(t.dataset.target);
+        if (el) { try { navigator.clipboard.writeText(el.textContent).then(function(){ toast("Copied"); }, function(){ toast("Copy not available here. Select the text instead."); }); } catch(err){ toast("Copy not available here. Select the text instead."); } }
+        break;
+    }
+    save(); render();
+  }
+
+  function onSubmit(e){
+    var f = e.target, k = f.getAttribute("data-form");
+    if (!k) return;
+    e.preventDefault();
+    var fd = new FormData(f);
+    var v = function(n){ return String(fd.get(n) || "").trim(); };
+    switch (k) {
+      case "auth":
+        var email = v("email"), pw = v("password");
+        if (!/^\S+@\S+\.\S+$/.test(email)) { toast("Enter a valid email address."); return; }
+        if (pw.length < 6) { toast("Password needs at least 6 characters."); return; }
+        if (authTab === "up") {
+          if (!v("name")) { toast("Add your name to create an account."); return; }
+          S.me.name = v("name");
+          S.role = v("role") || "Student";
+        }
+        S.loggedIn = true;
+        toast("Welcome to CareerConnect AI");
+        location.hash = "feed";
+        break;
+      case "forgot": toast("If an account exists for " + v("email") + ", a reset link is on its way (demo)."); showForgot = false; break;
+      case "post":
+        if (!v("text")) { toast("Write something first."); return; }
+        S.posts.unshift({id:uid(),author:S.me.name,headline:S.me.headline,text:v("text"),likes:0,liked:false,shares:0,comments:[],time:"Just now",open:false});
+        toast("Post published");
+        break;
+      case "comment":
+        p = findPost(f.dataset.id);
+        if (p && v("text")) { p.comments.push({by:S.me.name,text:v("text")}); p.open = true; }
+        break;
+      case "profile":
+        S.me.name = v("name") || S.me.name;
+        S.me.location = v("location");
+        S.me.headline = v("headline");
+        S.me.about = v("about");
+        S.me.education = v("education");
+        S.me.github = v("github");
+        S.me.portfolio = v("portfolio");
+        S.editing = false;
+        toast("Profile saved");
+        break;
+      case "skill":
+        var s = v("skill");
+        if (!s) return;
+        if (S.skills.length >= 15) { toast("You can list up to 15 skills."); return; }
+        if (S.skills.some(function(x){ return x.toLowerCase() === s.toLowerCase(); })) { toast("That skill is already listed."); return; }
+        S.skills.push(s.slice(0,30));
+        break;
+      case "project":
+        if (!v("name")) { toast("Add a project name."); return; }
+        S.projects.unshift({id:uid(),name:v("name"),desc:v("desc"),stack:v("stack").split(",").map(function(x){ return x.trim(); }).filter(Boolean),link:v("link")});
+        toast("Project added");
+        break;
+      case "cert":
+        if (!v("name") || !v("issuer") || !v("issued")) { toast("Add the name, issuer and issue month."); return; }
+        S.certs.unshift({id:uid(),name:v("name"),issuer:v("issuer"),issued:v("issued")});
+        toast("Certification added");
+        break;
+      case "company":
+        S.company = {name:v("name") || S.company.name, industry:v("industry"), about:v("about")};
+        toast("Company profile saved");
+        break;
+      case "job":
+        if (!v("title") || !v("location")) { toast("Add a job title and location."); return; }
+        S.jobs.unshift({id:uid(),title:v("title"),company:S.company.name || "Your company",location:v("location"),type:v("type") || "Full-time",
+          skills:v("skills").split(",").map(function(x){ return x.trim(); }).filter(Boolean),eligibility:v("eligibility"),desc:v("desc"),mine:true});
+        S.notes.unshift({id:uid(),text:"Job posted: " + v("title"),read:true});
+        toast("Job posted");
+        break;
+      case "resume":
+        S.resumeText = v("resume");
+        var jb = findJob(v("job")) || S.jobs[0];
+        S.analysis = analyse(S.resumeText, jb);
+        toast("Resume analysed");
+        break;
+      case "iq":
+        var item = IQ[S.iqIdx], ans = v("answer");
+        var low = ans.toLowerCase(), words = ans.split(/\s+/).filter(Boolean).length;
+        var hits = item.kw.filter(function(kw){ return low.indexOf(kw) > -1; });
+        var cov = hits.length / item.kw.length;
+        var starHits = ["situation","task","action","result"].filter(function(w){ return low.indexOf(w) > -1; }).length;
+        var starPart = item.star ? starHits / 4 : 1;
+        var lenPart = words >= 40 && words <= 150 ? 1 : words >= 20 ? 0.6 : 0.2;
+        var tips = [];
+        if (!ans) { toast("Type your answer first."); return; }
+        if (words < 40) tips.push("Give more detail. Aim for 40 to 120 words.");
+        if (words > 150) tips.push("Keep it under about two minutes of speaking time.");
+        var missingKw = item.kw.filter(function(kw){ return hits.indexOf(kw) < 0; });
+        if (missingKw.length) tips.push("Try to mention: " + missingKw.join(", ") + ".");
+        if (item.star && starHits < 4) tips.push("Cover Situation, Task, Action and Result for a complete STAR answer.");
+        if (!tips.length) tips.push("Strong answer. Practise saying it out loud to keep the timing.");
+        S.iqFb = {score:Math.round(100 * (0.5 * cov + 0.25 * starPart + 0.25 * lenPart)), tips:tips};
+        break;
+      case "ask":
+        var qq = v("q"); if (!qq) return;
+        S.chat.push({from:"me",text:qq});
+        S.chat.push({from:"bot",text:reply(qq)});
+        if (S.chat.length > 40) S.chat = S.chat.slice(-40);
+        focusAfter = "askbox";
+        break;
+      case "send":
+        var th = findThread(S.activeThread);
+        if (th && v("msg")) th.msgs.push({from:"me",text:v("msg")});
+        focusAfter = "msgbox";
+        break;
+      case "iq-unused": break;
+    }
+    save(); render();
+  }
+
+  function onChange(e){
+    var t = e.target;
+    if (t.id === "jobtype" || t.id === "candq" || t.id === "candexp" || t.id === "resumeFile") {
+      if (t.id === "resumeFile") { var fn = t.files && t.files[0]; var lab = document.getElementById("fileName"); if (lab) lab.textContent = fn ? fn.name : "Upload a PDF or DOCX (up to 5 MB)"; }
+      return;
+    }
+    var k = t.dataset.change; if (!k) return;
+    switch (k) {
+      case "pref": S.prefs[t.dataset.key] = t.checked; break;
+      case "user-role": var u = S.users.filter(function(x){ return x.id === t.dataset.id; })[0]; if (u) u.role = t.value; break;
+      case "cand-status": var c = findCand(t.dataset.id); if (c) c.status = t.value; break;
+      case "theme": S.theme = t.value; break;
+      case "role": S.role = t.value; break;
+      case "vis": S.visibility = t.value; break;
+      case "goal": S.goal = t.value; break;
+      case "iqset": S.iqSet = +t.value; S.iqIdx = +t.value; S.iqFb = null; break;
+    }
+    save(); render();
+  }
+
+  document.addEventListener("click", onClick);
+  document.addEventListener("submit", onSubmit);
+  document.addEventListener("change", onChange);
+  window.addEventListener("hashchange", function(){ render(); });
+
+  load();
+  render();
+})();
+</script>
+
+</body></html>
